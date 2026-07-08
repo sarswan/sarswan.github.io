@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarah A. Swan | Public Health Sciences</title>
+<style>
+  :root{
+    --bg:#F6F1E7;
+    --surface:#FCFAF4;
+    --teal:#1E4E4C;
+    --deep-teal:#163B39;
+    --ink:#34332E;
+    --soft-ink:#6B675C;
+    --peach:#E3A277;
+    --blue:#8FA8C0;
+    --lavender:#B2A3C6;
+    --hairline:#E6DECE;
+    --callout:#F1EADB;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 20px 72px;
+  }
+  a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:2px;}
+  a:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:2px;
+    border-radius:2px;
+  }
+
+  /* ---------- Hero ---------- */
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--peach);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(34px,7vw,52px);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    color:var(--deep-teal);
+    margin-bottom:16px;
+  }
+  .standfirst{
+    font-family:var(--serif);
+    font-size:18px;
+    color:var(--soft-ink);
+    max-width:60ch;
+    margin-bottom:22px;
+  }
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    font-family:var(--sans);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--soft-ink);
+  }
+  .contact-row a{color:var(--teal);text-decoration:none;}
+  .contact-row a:hover{text-decoration:underline;}
+
+  /* ---------- Section headers ---------- */
+  .section{margin-top:52px;}
+  .section-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .section-label{
+    font-family:var(--sans);
+    font-size:12px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--teal);
+    white-space:nowrap;
+  }
+  .section-sub{
+    font-family:var(--sans);
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--soft-ink);
+    white-space:nowrap;
+  }
+  .section-rule{
+    flex:1;
+    height:2px;
+    background:var(--hairline);
+    border-radius:1px;
+  }
+
+  /* ---------- Cards ---------- */
+  .card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--hairline);
+    border-radius:16px;
+    padding:22px 24px 22px 28px;
+    margin-bottom:16px;
+    break-inside:avoid;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:4px;
+    border-radius:16px 0 0 16px;
+    background:var(--teal);
+  }
+  .card.accent-blue::before{background:var(--blue);}
+  .card.accent-lavender::before{background:var(--lavender);}
+  .card.accent-peach::before{background:var(--peach);}
+
+  .legend-card{border-radius:14px;}
+  .legend-card::before{border-radius:14px 0 0 14px;}
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .entry-title{
+    font-family:var(--serif);
+    font-size:22px;
+    font-weight:600;
+    color:var(--deep-teal);
+    line-height:1.25;
+  }
+  .entry-sub{
+    font-family:var(--serif);
+    font-style:italic;
+    color:var(--soft-ink);
+    font-size:16px;
+  }
+  .card p.desc{
+    margin-top:8px;
+    font-size:15.5px;
+  }
+
+  /* ---------- Pills ---------- */
+  .pill{
+    display:inline-block;
+    font-family:var(--sans);
+    font-size:12px;
+    font-weight:700;
+    color:#FCFAF4;
+    background:var(--teal);
+    border-radius:20px;
+    padding:5px 11px;
+    white-space:nowrap;
+    line-height:1.2;
+  }
+  .pill.amber{background:var(--peach);}
+  .pill.blue{background:var(--blue);}
+  .pill.lavender{background:var(--lavender);}
+
+  .tag-row{display:flex;flex-wrap:wrap;gap:9px;}
+
+  /* ---------- Rows (hairline-divided lists) ---------- */
+  .rows{list-style:none;}
+  .rows li{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:18px;
+    padding:14px 0;
+    border-bottom:1px solid var(--hairline);
+    break-inside:avoid;
+  }
+  .rows li:last-child{border-bottom:none;}
+  .rows .row-main{flex:1;}
+  .rows .row-title{
+    font-family:var(--serif);
+    font-size:19px;
+    font-weight:600;
+    color:var(--deep-teal);
+    line-height:1.3;
+  }
+  .rows .row-sub{
+    font-family:var(--serif);
+    font-style:italic;
+    color:var(--soft-ink);
+    font-size:15px;
+  }
+  .row-date{
+    font-family:var(--sans);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--soft-ink);
+    white-space:nowrap;
+  }
+
+  /* ---------- Publications ---------- */
+  .pub-list{list-style:none;}
+  .pub-list li{
+    padding:16px 0;
+    border-bottom:1px solid var(--hairline);
+    font-size:15.5px;
+    break-inside:avoid;
+  }
+  .pub-list li:last-child{border-bottom:none;}
+  .pub-title{
+    font-family:var(--serif);
+    font-weight:600;
+    color:var(--deep-teal);
+    font-size:17px;
+  }
+  .pub-venue{font-style:italic;color:var(--soft-ink);}
+  .pub-authors{color:var(--ink);}
+  .pub-authors .me{font-weight:700;color:var(--deep-teal);}
+  .pub-meta{
+    display:inline-block;
+    margin-top:6px;
+  }
+
+  /* ---------- Callout ---------- */
+  .callout{
+    background:var(--callout);
+    border-radius:9px;
+    padding:9px 13px;
+    font-family:var(--sans);
+    font-size:13px;
+    color:var(--soft-ink);
+    margin-top:12px;
+    break-inside:avoid;
+  }
+  .callout b{color:var(--deep-teal);}
+
+  /* ---------- Two-column helper ---------- */
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:64px;
+    padding-top:18px;
+    border-top:1px solid var(--hairline);
+    font-family:var(--sans);
+    font-size:12px;
+    color:var(--soft-ink);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:560px){
+    .grid-2{grid-template-columns:1fr;}
+    .rows li{flex-direction:column;align-items:flex-start;gap:6px;}
+    .card-top{flex-direction:column;gap:8px;}
+    .wrap{padding-top:40px;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:100%;padding:0;}
+    .card,.rows li,.pub-list li,.callout{break-inside:avoid;}
+    .card{box-shadow:none;}
+    a{text-decoration:none;color:var(--deep-teal);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header>
+    <p class="eyebrow">Public Health Sciences &middot; University of Waterloo</p>
+    <h1>Sarah A. Swan</h1>
+    <p class="standfirst">Graduate researcher in public health nutrition studying how structural adversity, especially food insecurity, shapes diet and health outcomes.</p>
+    <div class="contact-row">
+      <span><a href="mailto:s2swan@uwaterloo.ca">s2swan@uwaterloo.ca</a></span>
+      <span><a href="https://orcid.org/0009-0003-2452-4845">ORCID 0009-0003-2452-4845</a></span>
+      <span>Waterloo, ON, Canada</span>
+    </div>
+  </header>
+
+  <!-- ================= RESEARCH INTERESTS ================= -->
+  <section class="section" aria-label="Research interests">
+    <div class="section-head">
+      <span class="section-label">Research Interests</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="card legend-card">
+      <p class="desc" style="margin-top:0;">I am interested in health inequity as something the body learns: how structural adversity, especially food insecurity, drives dietary disparities through chronic stress, and how a poorer diet then leaves the body less able to withstand that same adversity, a self-reinforcing loop that embeds disadvantage biologically, and what upstream policy can do to break it.</p>
+      <div class="tag-row" style="margin-top:14px;">
+        <span class="pill">Nutritional epidemiology</span>
+        <span class="pill blue">Food insecurity</span>
+        <span class="pill lavender">Structural determinants of health</span>
+        <span class="pill amber">Chronic stress pathways</span>
+        <span class="pill blue">Dietary disparities</span>
+        <span class="pill lavender">Upstream policy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section class="section" aria-label="Education">
+    <div class="section-head">
+      <span class="section-label">Education</span>
+      <span class="section-rule"></span>
+    </div>
+    <ul class="rows">
+      <li>
+        <div class="row-main">
+          <div class="row-title">Master of Science, Public Health Sciences</div>
+          <div class="row-sub">University of Waterloo</div>
+        </div>
+        <span class="pill">Sept 2026 &ndash; Present</span>
+      </li>
+      <li>
+        <div class="row-main">
+          <div class="row-title">Bachelor of Arts (Hons.), Psychology</div>
+          <div class="row-sub">Toronto Metropolitan University</div>
+        </div>
+        <span class="pill blue">2024</span>
+      </li>
+    </ul>
+    <div class="callout"><b>Honours thesis:</b> Examining connections among adverse childhood experiences, self-efficacy, emotional regulation and health behaviours in young adults.</div>
+  </section>
+
+  <!-- ================= RESEARCH EXPERIENCE ================= -->
+  <section class="section" aria-label="Research experience">
+    <div class="section-head">
+      <span class="section-label">Research Experience</span>
+      <span class="section-rule"></span>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="entry-title">Policy Research Analyst</div>
+          <div class="entry-sub">Social Development Centre Waterloo Region, Waterloo, ON</div>
+        </div>
+        <span class="pill">2026 &ndash; Present</span>
+      </div>
+      <p class="desc">Contributing to a report on provincial governance, democratic accountability, and civic participation in Ontario. I conduct literature reviews and evidence synthesis across democratic-health indicator frameworks, gather and interpret data against identified indicators, and draft report sections connecting structural and economic determinants to civic participation and democratic engagement.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="entry-title">Research Coordinator</div>
+          <div class="entry-sub">Edgewood Health Network, Toronto, ON</div>
+        </div>
+        <span class="pill">2024 &ndash; Present</span>
+      </div>
+      <p class="desc">Lead onsite operations for a national inpatient measurement-based care initiative (N = 600+), managing clinical outcomes data end to end alongside participant scheduling. I clean and analyze outcomes data in R to support program evaluations, co-author the resulting peer-reviewed manuscripts, draft REB submissions and amendments, identify funding opportunities and target journals, and recruit, train, and supervise research assistants.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="entry-title">Clinical Research Assistant</div>
+          <div class="entry-sub">KGK Science, London, ON</div>
+        </div>
+        <span class="pill blue">2026</span>
+      </div>
+      <p class="desc">Supported clinical research operations at a nutraceutical-focused clinical trial organization. I conducted systematic and narrative literature reviews, assisted in developing and reviewing study protocol documents for alignment with research objectives and regulatory standards, and maintained reference libraries and literature databases for ongoing and pipeline studies.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="entry-title">Research Assistant</div>
+          <div class="entry-sub">Toronto Metropolitan University, Toronto, ON</div>
+        </div>
+        <span class="pill blue">2023 &ndash; 2025</span>
+      </div>
+      <p class="desc">Conducted preliminary data analyses in SPSS and developed scoring templates for study measures. I prepared and submitted a successful funding proposal ($910) that led to presenting first-author research at a national conference, developed and presented research posters, and co-authored peer-reviewed manuscripts submitted for publication.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="entry-title">Research Assistant &amp; Recruitment Lead</div>
+          <div class="entry-sub">Toronto Metropolitan University, Toronto, ON</div>
+        </div>
+        <span class="pill blue">2024</span>
+      </div>
+      <p class="desc">Led community recruitment for a stress intervention study using multi-channel strategies, from online outreach to in-person campaigns, to meet enrollment targets. I facilitated participant visits as primary and secondary tester, covering consent, protocol delivery, debriefing, and privacy safeguards, and collected psychophysiological and EEG data (BIOPAC EDA/HRV, EMOTIV EPOC+) across extensive 3-hour sessions including surveys and neuropsychological tasks (PASAT).</p>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="entry-title">Research Practicum Student</div>
+          <div class="entry-sub">Toronto Metropolitan University, Toronto, ON</div>
+        </div>
+        <span class="pill blue">2022 &ndash; 2023</span>
+      </div>
+      <p class="desc">Designed and programmed surveys in Qualtrics and transcribed, coded, and analyzed data in SPSS and Jamovi. I conducted systematic literature searches and screening in HubMeta to support a meta-analysis, extracted and synthesized study-level data for statistical analysis and manuscript reporting, and assisted with REB submissions and revisions.</p>
+    </div>
+  </section>
+
+  <!-- ================= PUBLICATIONS ================= -->
+  <section class="section" aria-label="Publications">
+    <div class="section-head">
+      <span class="section-label">Publications</span>
+      <span class="section-sub">Peer-reviewed</span>
+      <span class="section-rule"></span>
+    </div>
+    <ul class="pub-list">
+      <li>
+        <span class="pub-authors">Pejic, S., Snaychuk, L., <span class="me">Swan, S.</span>, Thulin, M., Basedow, C., &amp; Ornstein, T. (2026).</span>
+        <span class="pub-title">Evaluating clinically meaningful improvement in addiction and mental health symptoms in inpatient programming.</span>
+        <span class="pub-venue">Substance Use &amp; Misuse.</span> Advance online publication. <a href="https://doi.org/10.1080/10826084.2026.2648153">doi.org/10.1080/10826084.2026.2648153</a>
+      </li>
+    </ul>
+
+    <div class="section-head" style="margin-top:32px;">
+      <span class="section-label">Manuscripts</span>
+      <span class="section-sub">Under review or in preparation</span>
+      <span class="section-rule"></span>
+    </div>
+    <ul class="pub-list">
+      <li>
+        <span class="pub-authors"><span class="me">Swan, S.</span>, Thompson, B., &amp; Ornstein, T. (2026).</span>
+        <span class="pub-title">Examining connections among adverse childhood experiences, self-efficacy, emotional regulation and health behaviours in young adults.</span>
+        <span class="pub-meta"><span class="pill blue">Submitted for publication</span></span>
+      </li>
+      <li>
+        <span class="pub-authors">Pejic, S. R., <span class="me">Swan, S.</span>, Shinbine, D., Alm, D., Thulin, M., Vester, E., Martin, K., Carter, S., Basedow, C. A., &amp; Snaychuk, L. A. (2026).</span>
+        <span class="pub-title">Trauma treatment: A multi-site evaluation of Canadian inpatient trauma treatment programs.</span>
+        <span class="pub-meta"><span class="pill blue">Submitted for publication</span></span>
+      </li>
+      <li>
+        <span class="pub-authors">Thompson, B., <span class="me">Swan, S.</span>, &amp; Ornstein, T. (2026).</span>
+        <span class="pub-title">Timing matters: Protective pathways from adverse childhood experiences to adult outcomes.</span>
+        <span class="pub-meta"><span class="pill lavender">In preparation</span></span>
+      </li>
+      <li>
+        <span class="pub-authors">Stewart, K. E., Cupid, J., <span class="me">Swan, S.</span>, &amp; Koerner, N. (2025).</span>
+        <span class="pub-title">A preliminary investigation of the relationship between negative urgency and key attention processes in GAD.</span>
+        <span class="pub-meta"><span class="pill blue">Submitted for publication</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= PRESENTATIONS ================= -->
+  <section class="section" aria-label="Conference presentations">
+    <div class="section-head">
+      <span class="section-label">Conference Presentations</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="card accent-blue">
+      <ul class="pub-list">
+        <li>
+          <span class="pub-authors"><span class="me">Swan, S.</span>, &amp; Ornstein, T. (2025, June).</span>
+          <span class="pub-title">Adverse childhood experiences and chronic worry: Emotion regulation as a mediator and self-efficacy as a protective factor.</span>
+          Poster presentation, <span class="pub-venue">Canadian Psychological Association 86th Annual National Convention.</span>
+        </li>
+        <li>
+          <span class="pub-authors"><span class="me">Swan, S.</span>, &amp; Ornstein, T. (2025, May).</span>
+          <span class="pub-title">ACEs and behavioural health.</span>
+          Poster presentation, <span class="pub-venue">Association for Psychological Science Annual Convention.</span>
+        </li>
+        <li>
+          <span class="pub-authors"><span class="me">Swan, S.</span>, &amp; Ornstein, T. (2024, November).</span>
+          <span class="pub-title">Adverse childhood experiences predict poor psychological outcomes: Self-efficacy as a mitigating buffer.</span>
+          Poster presentation, <span class="pub-venue">Ontario Psychological Association 77th Annual Convention.</span>
+        </li>
+        <li>
+          <span class="pub-authors"><span class="me">Swan, S.</span>, Schaffer, J., Zheng, S., Molnar, M., Cupid, J., &amp; Koerner, N. (2024, June).</span>
+          <span class="pub-title">The moderating role of early memories of warmth and safety in the relationship between fear of compassion and GAD symptoms.</span>
+          Poster presentation, <span class="pub-venue">Canadian Psychological Association 85th Annual National Convention.</span>
+        </li>
+        <li>
+          <span class="pub-authors">Molnar, M., Schaffer, J., Zheng, S., <span class="me">Swan, S.</span>, Cupid, J., &amp; Koerner, N. (2024, June).</span>
+          <span class="pub-title">The relevance of fight-flight-freeze responses and muscle tension to generalized anxiety disorder.</span>
+          Poster presentation, <span class="pub-venue">Canadian Psychological Association 85th Annual National Convention.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= INVITED TALKS ================= -->
+  <section class="section" aria-label="Invited talks">
+    <div class="section-head">
+      <span class="section-label">Invited Talks &amp; Workshops</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="card accent-lavender">
+      <div class="card-top">
+        <div>
+          <div class="entry-title">Measurement-based care: A data-informed approach to recovery</div>
+          <div class="entry-sub">Invited talk, Edgewood Health Network, Toronto, ON</div>
+        </div>
+        <span class="pill lavender">July 2025</span>
+      </div>
+    </div>
+    <div class="card accent-lavender">
+      <div class="card-top">
+        <div>
+          <div class="entry-title">GriefTalks: Mindfulness and meditation as interventions in grief and bereavement</div>
+          <div class="entry-sub">Workshop, Bereaved Families of Ontario Halton/Peel, Mississauga, ON</div>
+        </div>
+        <span class="pill lavender">Sept 2022</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AWARDS & FUNDING ================= -->
+  <section class="section" aria-label="Awards and funding">
+    <div class="section-head">
+      <span class="section-label">Awards &amp; Funding</span>
+      <span class="section-rule"></span>
+    </div>
+    <ul class="rows">
+      <li>
+        <div class="row-main">
+          <div class="row-title">Excellence in Poster Presentation Award, Finalist</div>
+          <div class="row-sub">Ontario Psychological Association</div>
+        </div>
+        <span class="row-date">2024</span>
+      </li>
+      <li>
+        <div class="row-main">
+          <div class="row-title">Travel Award</div>
+          <div class="row-sub">Toronto Metropolitan University &middot; $150</div>
+        </div>
+        <span class="row-date">2024</span>
+      </li>
+      <li>
+        <div class="row-main">
+          <div class="row-title">Academic Merit Grant</div>
+          <div class="row-sub">Toronto Metropolitan University &middot; $650</div>
+        </div>
+        <span class="row-date">2024</span>
+      </li>
+      <li>
+        <div class="row-main">
+          <div class="row-title">Most Enthusiastic Volunteer Award</div>
+          <div class="row-sub">Bereaved Families of Ontario</div>
+        </div>
+        <span class="row-date">2023</span>
+      </li>
+      <li>
+        <div class="row-main">
+          <div class="row-title">Bright Beginner Facilitator Award</div>
+          <div class="row-sub">Bereaved Families of Ontario</div>
+        </div>
+        <span class="row-date">2022</span>
+      </li>
+      <li>
+        <div class="row-main">
+          <div class="row-title">Continuing Entrance Scholarship</div>
+          <div class="row-sub">Western University &middot; $3,000/year</div>
+        </div>
+        <span class="row-date">2020 &ndash; 2022</span>
+      </li>
+    </ul>
+    <div class="callout"><b>Research support:</b> Toronto Metropolitan University Society of Arts, Social Sciences, and Humanities Individual Project Funding, $910 (2024). The moderating role of early memories of warmth and safety in the relationship between fear of compassion and GAD.</div>
+  </section>
+
+  <!-- ================= CERTIFICATIONS ================= -->
+  <section class="section" aria-label="Certifications and specialized training">
+    <div class="section-head">
+      <span class="section-label">Certifications &amp; Training</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="card accent-peach">
+      <ul class="rows">
+        <li>
+          <div class="row-main">
+            <div class="row-title">Inclusive Analytic Techniques</div>
+            <div class="row-sub">University of Toronto</div>
+          </div>
+          <span class="row-date">2026</span>
+        </li>
+        <li>
+          <div class="row-main">
+            <div class="row-title">Data Science with R for Health Research</div>
+            <div class="row-sub">University of Michigan</div>
+          </div>
+          <span class="row-date">2026</span>
+        </li>
+        <li>
+          <div class="row-main">
+            <div class="row-title">Statistics with SAS</div>
+            <div class="row-sub">SAS</div>
+          </div>
+          <span class="row-date">2025</span>
+        </li>
+        <li>
+          <div class="row-main">
+            <div class="row-title">REDCap: Data Management for Clinical Research</div>
+            <div class="row-sub">Vanderbilt University</div>
+          </div>
+          <span class="row-date">2024</span>
+        </li>
+        <li>
+          <div class="row-main">
+            <div class="row-title">Core Competency Module for Sex and Gender</div>
+            <div class="row-sub">CIHR Institute of Gender and Health</div>
+          </div>
+          <span class="row-date">2024</span>
+        </li>
+        <li>
+          <div class="row-main">
+            <div class="row-title">Good Clinical Practice Guidelines (ICH-GCP)</div>
+            <div class="row-sub">ICH</div>
+          </div>
+          <span class="row-date">2024</span>
+        </li>
+        <li>
+          <div class="row-main">
+            <div class="row-title">Ethical Research Involving Humans (TCPS: CORE)</div>
+            <div class="row-sub">Tri-Council Policy Statement</div>
+          </div>
+          <span class="row-date">2022, 2023</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= COMMUNITY & SERVICE ================= -->
+  <section class="section" aria-label="Community involvement and service">
+    <div class="section-head">
+      <span class="section-label">Community &amp; Service</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="grid-2">
+      <div class="card accent-blue">
+        <div class="entry-title" style="font-size:19px;">Community Involvement</div>
+        <ul class="rows" style="margin-top:6px;">
+          <li>
+            <div class="row-main">
+              <div class="row-sub">DEI Advisory Circle Member, EHN Canada, Toronto, ON</div>
+            </div>
+            <span class="row-date">2024 &ndash; Present</span>
+          </li>
+          <li>
+            <div class="row-main">
+              <div class="row-sub">Grief Support Group Facilitator, BFO Halton/Peel, Mississauga, ON</div>
+            </div>
+            <span class="row-date">2022 &ndash; 2024</span>
+          </li>
+          <li>
+            <div class="row-main">
+              <div class="row-sub">Mental Health Support Group Facilitator, Mental Health Support Network, Toronto, ON</div>
+            </div>
+            <span class="row-date">2022 &ndash; 2023</span>
+          </li>
+          <li>
+            <div class="row-main">
+              <div class="row-sub">Lead Senior Recreation Coordinator, Sunshine Centres for Seniors, Toronto, ON</div>
+            </div>
+            <span class="row-date">2022</span>
+          </li>
+        </ul>
+      </div>
+      <div class="card accent-lavender">
+        <div class="entry-title" style="font-size:19px;">Knowledge Mobilization &amp; Affiliations</div>
+        <ul class="rows" style="margin-top:6px;">
+          <li>
+            <div class="row-main">
+              <div class="row-sub">TMU Community Mental Health Education Programming, Ontario Shores, Toronto, ON</div>
+            </div>
+            <span class="row-date">2023</span>
+          </li>
+          <li>
+            <div class="row-main">
+              <div class="row-sub">Canadian Centre for Diversity and Inclusion (CCDI), Member</div>
+            </div>
+            <span class="row-date">2025 &ndash; Present</span>
+          </li>
+          <li>
+            <div class="row-main">
+              <div class="row-sub">Canadian Psychological Association, Member</div>
+            </div>
+            <span class="row-date">2023 &ndash; 2024</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>Sarah A. Swan &middot; School of Public Health Sciences, University of Waterloo &middot; 200 University Avenue West, Waterloo, ON, N2L 3G1 &middot; Last updated July 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>
